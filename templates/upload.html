@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Face-Swap Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #701c81;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            color: white;
+            text-align: center;
+            padding-top: 30px;
+        }
+        .upload-box {
+            background: white;
+            padding: 60px;
+            margin: 80px auto;
+            width: 400px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .btn {
+            background-color: #852d9b;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .btn:hover {
+            background-color: #340b38;
+        }
+        .result-box {
+            margin: 30px auto;
+            width: 400px;
+            border-radius: 20px;
+            text-align: center;
+            padding: 20px;
+        }
+        .result-box h2 {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Detection of Face-Swap using DeepFake Videos</h2>
+
+    <div class="upload-box">
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <label for="video">📤 Upload a video (.mp4 or .avi):</label><br><br>
+            <input type="file" name="video" accept="video/*" required><br><br>
+            <input type="submit" class="btn" value="Detect">
+        </form>
+    </div>
+
+    {% if upload_result %}
+    <div class="result-box" style="background-color: {% if upload_result == 'FAKE' %}#ffdddd{% else %}#ddffdd{% endif %};">
+        <h2 style="color: {% if upload_result == 'FAKE' %}red{% else %}green{% endif %};">
+            Result: {{ upload_result }}
+        </h2>
+        <p><strong>Real Confidence:</strong> {{ real_percentage }}</p>
+        <p><strong>Fake Confidence:</strong> {{ fake_percentage }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
